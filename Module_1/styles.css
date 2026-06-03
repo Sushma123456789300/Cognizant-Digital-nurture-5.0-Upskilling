@@ -1,0 +1,195 @@
+/* Style for welcome banner */
+  #welcomeBanner{
+            background-color:rgba(28, 14, 232, 0.8);
+            color: #ffffff;
+              
+        }
+/* Background image*/
+        body{
+             background-image: url("images/download.jpg");
+              background-size: cover;
+    background-repeat: no-repeat;
+    font-family: 'Poppins', sans-serif;
+        }
+/* Styling for paragarapgh*/
+        .highlight{
+            background-color:yellow;
+            color: #000000;
+             line-height: 1.8;
+             font-style: italic;
+        }
+/* styling for images*/
+        .event{
+            width: 100%;
+            height: auto;
+            border: 2px solid black;
+            margin: 5px;
+            padding: 5px;
+        }
+/* universal selector */
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    /* Helps to style the heading*/
+    /* Gradient style for section headers */
+
+h3{
+    background: linear-gradient(to right, blue, purple);
+
+    color: white;
+
+    padding: 10px;
+    text-transform: uppercase;
+     font-size: 28px;
+    text-align: center;
+    letter-spacing: 2px;
+
+}
+
+
+nav,
+div{
+    margin-left: auto;
+    margin-right: auto;
+     text-align: center;
+}
+label{
+    font-weight: bold;
+}
+/* Normal link style */
+
+a:link{
+    color: blue;
+    text-decoration: none;
+}
+/* Normal link style */
+
+/* Hover effect */
+
+a:hover{
+    color: red;
+}
+/* Active link */
+
+a:active{
+    color: green;
+}
+/* Visited links */
+
+a:visited{
+    color: purple;
+}
+/* Remove bullets */
+
+ul{
+    list-style-type: none;
+    list-style-position: inside;
+}
+/* List item spacing */
+
+li{
+    padding: 10px;
+    margin: 5px;
+}
+/* Table styles */
+
+table{
+    width: 80%;
+
+    border-collapse: collapse;
+
+    text-align: center;
+     margin-left: auto;
+    margin-right: auto;
+}
+/* Table cell styles */
+
+th,
+td{
+
+    padding: 5px;
+
+    background-color: white;
+}
+/* Zebra striping */
+
+tr:nth-child(even){
+    background-color: lightgray;
+}
+input:focus {
+    border: 2px solid blue;
+    outline: none;
+}
+/*
+h3{
+    visibility: hidden;
+  
+}
+h3{
+    display: none;
+  
+}*/
+
+.news {
+    text-align: center;
+}
+
+.content {
+    column-count: 2;
+    column-gap: 30px;
+    column-rule: 1px solid gray;
+   
+}
+
+@media (max-width: 768px) {
+    body {
+        margin: 0;
+        padding: 10px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    #welcomeBanner {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .highlight {
+        font-size: 14px;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        font-size: 14px;
+    }
+    nav{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+    img {
+    width: 100%;
+    height: auto;
+}
+h1 {
+    font-size: 22px;
+}
+
+h2 {
+    font-size: 18px;
+}
+
+p {
+    font-size: 14px;
+}
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     
+        form {
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+            label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+          }
+          input, select, textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        }
+        button:hover {
+        background-color:lightblue;
+       }
+       output {
+      display: block;
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #d4edda;
+       color: green;
+        border-radius: 5px;
+   }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+   <!---Navigation-->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+        <a href="help.html" target="_blank">Help</a>
+    </nav>
+    <div class="container">
+
+    <div id="welcomeBanner">
+             Welcome to Community Portal <span style="color: red;">"50% OFF on event registration"</span>
+             <p class="highlight">This project is a lightweight, browser-based local community event portal designed to help city residents easily register for events and stay updated on community activities. It also provides basic information about event locations and local services to improve accessibility and participation.
+</p>
+    </div>
+    <br>
+   <!--Main-->
+   <table>
+    <tr>
+        <td align="center"><img src="images/cultural.png" alt="cultural" class="event" title="Cultural"><br>Cultural</td>
+        <td align="center"><img src="images/sports.png" alt="Sports" class="event" title="Sports"><br>Sports</td>
+        <td align="center"><img src="images/food.png" alt="Food" class="event" title="Images"><br>Food</td>
+    </tr>
+    <tr>
+        <td align="center"><img src="images/plantation.png" alt="plantation" class="event"><br>Plantation</td>
+        <td align="center"><img src="images/music.png" alt="music" class="event"><br>Music</td>
+        <td align="center"><img src="images/clean.png" alt="clean" class="event"><br>Clean</td>
+    </tr>
+   </table>
+   <br>
+
+   <select id="categoryFilter" onchange="filterByCategory()">
+  <option value="all">All Events</option>
+  <option value="cultural">Cultural</option>
+  <option value="sports">Sports</option>
+  <option value="food">Food</option>
+</select>
+
+<br><br>
+
+<input type="text"
+       id="searchBox"
+       placeholder="Search Event"
+       onkeydown="searchEvent()">
+
+
+       <p id="loading">Loading events...</p>
+
+       <br>
+       <button id="registerBtn">Test Register Click</button>
+      
+       <button id="hideEvents">Hide Events</button>
+       
+<button id="showEvents">Show Events</button>
+<br>
+
+   <div id="eventContainer"></div>
+   <h3>Event Registration Form</h3>
+    <form id="registrationForm" action="" style="background-color: lightgray;" >
+        
+        <label for="name">Name: </label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required autofocus>
+        <p id="nameError"></p>
+        <br>
+        <br>
+        <label for="mail">Email: </label>
+        <input type="email" id="mail" name="email" placeholder="Enter Email Address" required>
+        <p id="emailError"></p>
+        <br>
+        <br>
+        <label for="date">Date: </label>
+        <input type="date" id="date" placeholder="DD/MM/YYY">
+        <br>
+        <br>
+        <label for="eventType">Event Type: </label>
+       <select id="eventType" name="eventType" onchange="savePreference(); showFee()">
+            <option value="">-- Select Event Type --</option>
+    <option value="cultural">Cultural Event</option>
+    <option value="sports">Sports Event</option>
+    <option value="food">Food Festival</option>
+        </select>
+        <p id="eventError"></p>
+            <br>
+            <br>
+        <label for="text">Message Box: </label>
+        <input type="text"  id="text" placeholder="Enter the text">
+        
+        <br>
+        <br>
+        <button type="button" onclick="clearPreferences()">
+  Clear Preferences
+</button>
+<br><br>
+        <label for="result">Status:</label>
+        
+        <br>
+        <label for="telp">Telephone</label>
+        <input type="tel" id="telp" placeholder="Enter phone number" onblur="validatePhone()">
+        <p id="phoneError"></p>
+
+       
+            <p id="fee"></p>
+            <br>
+          
+            
+            
+            <label for="feedback">Feedback</label>
+            <textarea id="feedback" oninput="countChars()" placeholder="Enter feedback"></textarea>
+            <p id="charCount">Characters typed: 0</p>
+            <br>
+            <button type="submit" >Submit</button>
+            <output id="result"></output>
+            <br>
+             </form>
+
+             <video width="560" controls oncanplay="videoReady()">
+    <source src="images/videoplayback.mp4" type="video/mp4">
+</video>
+<p id="videoMessage"></p>
+
+<button onclick="findLocation()">
+  Find Nearby Events
+</button>
+<br>
+<p id="location"></p>
+<p id="error"></p>
+<br>
+<div class="news">
+    <h2>Community Bulletin</h2>
+
+    <div class="content">
+        <p>
+            The community event was a great success. People from different areas participated in cultural programs, games, and workshops. The main aim of the event was to bring everyone together and celebrate unity. <br> Many volunteers helped in organizing food stalls, stage performances, and activities for children. The event ended with a musical program and thank you speech from the organizers.
+        </p>
+    </div>
+</div>
+</div>
+
+        <section id="home"></section>
+        <section id="events"></section>
+        <section id="contact"></section>
+   <!--Footer-->
+   <script>
+  function validatePhone() {
+    let phone = document.getElementById("telp").value;
+    let error = document.getElementById("phoneError");
+    let phonePattern = /^[0-9]{10}$/;
+    if (phone.length !== 10) {
+        error.innerHTML = "❌ Phone number must be 10 digits";
+        error.style.color = "red";
+    } else {
+        error.innerHTML = "";
+    }
+  }
+  function showFee() {
+    let event = document.getElementById("eventType").value;
+    let fee = document.getElementById("fee");
+
+    if (event === "cultural") {
+        fee.innerHTML = "Fee: ₹100";
+    }
+    else if (event === "sports") {
+        fee.innerHTML = "Fee: ₹150";
+    }
+    else if (event === "food") {
+        fee.innerHTML = "Fee: ₹200";
+    }
+    else {
+        fee.innerHTML = "";
+    }
+}
+function submitForm() {
+    document.getElementById("result").innerHTML =
+        "✔ Form submitted successfully!";
+}
+
+function countChars() {
+    let text = document.getElementById("feedback").value;
+    let count = text.length;
+
+    document.getElementById("charCount").innerHTML =
+        "Characters typed: " + count;
+}
+
+function videoReady() {
+    document.getElementById("videoMessage").innerHTML =
+        "✔ Video ready to play";
+}
+
+        function savePreference() {
+  let event = document.getElementById("eventType").value;
+
+  if (event !== "") {
+    localStorage.setItem("preferredEvent", event);
+    sessionStorage.setItem("sessionEvent", event);
+  }
+}
+
+window.onload = function () {
+  let savedEvent = localStorage.getItem("preferredEvent");
+
+  if (savedEvent) {
+    document.getElementById("eventType").value = savedEvent;
+  }
+};
+
+function clearPreferences() {
+  localStorage.clear();
+  sessionStorage.clear();
+
+  document.getElementById("eventType").value = "";
+  alert("Preferences Cleared!");
+}
+function findLocation() {
+  if (navigator.geolocation) {
+
+    navigator.geolocation.getCurrentPosition(
+      showPosition,
+      showError,
+      {
+        enableHighAccuracy: true,
+        timeout: 5000,
+        maximumAge: 0
+      }
+    );
+
+  } else {
+    document.getElementById("error").innerHTML =
+      "Geolocation is not supported by this browser.";
+  }
+}
+function showPosition(position) {
+  let lat = position.coords.latitude;
+  let lon = position.coords.longitude;
+
+  document.getElementById("location").innerHTML =
+    "Latitude: " + lat + "<br>Longitude: " + lon;
+}
+function showError(error) {
+
+  switch(error.code) {
+
+    case error.PERMISSION_DENIED:
+      document.getElementById("error").innerHTML =
+        "User denied location access.";
+      break;
+
+    case error.POSITION_UNAVAILABLE:
+      document.getElementById("error").innerHTML =
+        "Location unavailable.";
+      break;
+
+    case error.TIMEOUT:
+      document.getElementById("error").innerHTML =
+        "Request timed out.";
+      break;
+
+    default:
+      document.getElementById("error").innerHTML =
+        "Unknown error occurred.";
+  }
+}
+
+
+</script>
+
+<script src="main.js"></script>
+</body>
+</html>
